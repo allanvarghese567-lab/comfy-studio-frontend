@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* React Flow overrides for dark theme */
+.react-flow__node {
+  font-size: 12px;
+}
+
+.react-flow__controls {
+  background: #1c1c1f !important;
+  border: 1px solid #2a2a2e !important;
+  border-radius: 8px !important;
+}
+
+.react-flow__controls-button {
+  background: #1c1c1f !important;
+  border-bottom: 1px solid #2a2a2e !important;
+  fill: #ccc !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #2a2a2e !important;
+}
+
+.react-flow__minimap {
+  background: #141416 !important;
+  border: 1px solid #2a2a2e !important;
+  border-radius: 8px !important;
+}
