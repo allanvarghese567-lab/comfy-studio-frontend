@@ -19,8 +19,8 @@ export default function Sidebar() {
       id,
       type: 'custom',
       position: {
-        x: 100 + Math.random() * 200,
-        y: 100 + Math.random() * 200,
+        x: 120 + Math.random() * 180,
+        y: 80 + Math.random() * 220,
       },
       data: {
         label: template.label,
@@ -31,7 +31,7 @@ export default function Sidebar() {
   }
 
   return (
-    <aside className="flex w-56 flex-col border-r border-border bg-surface">
+    <aside className="flex w-52 flex-col border-r border-border bg-surface">
       <div className="border-b border-border px-3 py-2">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">
           Nodes
@@ -51,8 +51,10 @@ export default function Sidebar() {
         ))}
       </div>
 
-      <div className="border-t border-border p-3 text-[10px] text-muted">
-        Click a node to add it to the canvas
+      <div className="border-t border-border p-3 text-[10px] leading-relaxed text-muted">
+        Click to add nodes.<br />
+        Connect handles to build a graph.<br />
+        Use Save to export JSON.
       </div>
     </aside>
   )
