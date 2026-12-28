@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
-import { Play, Save, FolderOpen, Download, Upload } from 'lucide-react'
+import { Play, Save, FolderOpen } from 'lucide-react'
 import { useWorkflowStore } from '../../stores/workflowStore'
+import { useGitHubStore } from '../../stores/githubStore'
 import {
   exportWorkflow,
   downloadWorkflow,
@@ -10,6 +11,7 @@ import {
 
 export default function TopBar() {
   const { nodes, edges, setNodes, setEdges } = useWorkflowStore()
+  const { user } = useGitHubStore()
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [status, setStatus] = useState('')
 
@@ -49,11 +51,15 @@ export default function TopBar() {
           Comfy Studio
         </span>
         <span className="rounded bg-surface-2 px-2 py-0.5 text-[10px] text-muted">
-          Phase 2
+          Phase 3
         </span>
-        {status && (
-          <span className="text-xs text-accent">{status}</span>
+        {user && (
+          <span className="flex items-center gap-1.5 text-xs text-muted">
+            <img src={user.avatar_url} className="h-4 w-4 rounded-full" alt="" />
+            {user.login}
+          </span>
         )}
+        {status && <span className="text-xs text-accent">{status}</span>}
       </div>
 
       <div className="flex items-center gap-2">

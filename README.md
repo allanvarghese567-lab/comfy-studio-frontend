@@ -1,33 +1,37 @@
 # Comfy Studio Frontend
 
-A component-based frontend inspired by ComfyUI / Comfy Cloud.
+A component-based frontend inspired by ComfyUI / Comfy Cloud, with GitHub integration.
 
-## Current Status: Phase 2
+## Current Status: Phase 3
 
 ### Features
 
 **Phase 1**
-- Dark theme matching modern AI tooling aesthetics
-- React Flow based node canvas
-- Custom node components
-- Zustand state management
+- Dark theme
+- React Flow node canvas
+- Custom nodes + Zustand store
 - Sidebar to add nodes
 
-**Phase 2 (new)**
-- **Agent Panel** – right-side chat interface with simulated responses
-- **Asset Gallery** – bottom panel showing generated images + download
-- **Workflow Save / Load**
-  - Save downloads a `.json` file and stores it in localStorage
-  - Open loads a workflow JSON back onto the canvas
-- Improved three-column layout (Nodes | Canvas + Assets | Agent)
+**Phase 2**
+- Agent panel (chat UI)
+- Asset gallery
+- Local workflow Save / Open (JSON)
+
+**Phase 3 (new)**
+- **GitHub connection** via Personal Access Token
+- List your repositories
+- Select a repo and path
+- **Save current workflow** directly to a GitHub repo
+- **Load workflow** from a GitHub repo
+- Tabbed right panel (Agent | GitHub)
+- Connected user shown in the top bar
 
 ## Tech Stack
 
-- React 18 + TypeScript
-- Vite
+- React 18 + TypeScript + Vite
 - Tailwind CSS
 - React Flow (`@xyflow/react`)
-- Zustand
+- Zustand (with persist for GitHub token)
 
 ## Getting Started
 
@@ -38,39 +42,46 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173
+## GitHub Setup
+
+1. Go to [github.com/settings/tokens](https://github.com/settings/tokens)
+2. Generate a classic token with `repo` scope (or a fine-grained token with Contents read/write)
+3. In the app → open the **GitHub** tab on the right
+4. Paste the token and click **Connect GitHub**
+5. Select a repository and a path (default: `workflows/my-workflow.json`)
+6. Use **Save workflow to GitHub** / **Load workflow from GitHub**
+
+The token is stored only in your browser (`localStorage`).
 
 ## Project Structure
 
 ```
 src/
 ├── components/
-│   ├── layout/          # AppShell, TopBar, Sidebar
-│   ├── graph/           # WorkflowCanvas, CustomNode
-│   ├── agent/           # AgentPanel, PromptComposer
-│   ├── assets/          # AssetGallery
-│   └── workflow/        # workflowIO helpers
-├── stores/              # workflowStore, agentStore
-├── types/
-└── lib/
+│   ├── layout/
+│   ├── graph/
+│   ├── agent/
+│   ├── assets/
+│   ├── workflow/
+│   └── github/          ← new
+├── stores/
+│   ├── workflowStore.ts
+│   ├── agentStore.ts
+│   └── githubStore.ts   ← new
+├── lib/
+│   └── github.ts        ← GitHub REST helpers
+└── types/
 ```
 
-## How to use
+## Next Ideas (Phase 4+)
 
-1. Click nodes in the left sidebar to add them
-2. Drag to reposition, connect handles to link nodes
-3. Use **Save** to download the current graph as JSON
-4. Use **Open** to load a previously saved workflow
-5. Talk to the Agent on the right (currently simulated)
-6. Generated placeholder assets appear in the bottom gallery
-
-## Next: Phase 3
-
-- GitHub OAuth + repo linking
-- Load/save workflows directly from your repositories
-- Commit generated assets back to a chosen repo
-- Real LLM / backend integration for the agent
+- Real LLM agent connected to your FastAPI backend
+- Commit generated images as assets
+- Create new repo from template
+- OAuth App flow (requires backend)
+- More node types + widgets
+- Keyboard shortcuts
 
 ---
 
-Built for AI workflow experimentation and GitHub project integration.
+Built for AI workflow experimentation and tight GitHub project integration.
