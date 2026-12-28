@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react'
+import { useMemo } from 'react'
 import {
   ReactFlow,
   Background,
@@ -38,6 +38,8 @@ export default function WorkflowCanvas() {
         nodeTypes={nodeTypes}
         defaultEdgeOptions={defaultEdgeOptions}
         fitView
+        deleteKeyCode={['Backspace', 'Delete']}
+        multiSelectionKeyCode="Shift"
         attributionPosition="bottom-left"
         proOptions={{ hideAttribution: true }}
       >

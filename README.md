@@ -2,36 +2,32 @@
 
 A component-based frontend inspired by ComfyUI / Comfy Cloud, with GitHub integration.
 
-## Current Status: Phase 3
+## Current Status: Phase 4
 
-### Features
+### Features Overview
 
-**Phase 1**
-- Dark theme
-- React Flow node canvas
-- Custom nodes + Zustand store
-- Sidebar to add nodes
+| Phase | Highlights |
+|-------|------------|
+| 1 | React Flow canvas, custom nodes, dark theme, Zustand |
+| 2 | Agent chat panel, Asset gallery, local JSON save/load |
+| 3 | GitHub token auth, repo selector, save/load workflows from GitHub |
+| **4** | **Editable node widgets, keyboard shortcuts, Queue simulation, commit assets to GitHub, categorized node library** |
 
-**Phase 2**
-- Agent panel (chat UI)
-- Asset gallery
-- Local workflow Save / Open (JSON)
+### Phase 4 Details
 
-**Phase 3 (new)**
-- **GitHub connection** via Personal Access Token
-- List your repositories
-- Select a repo and path
-- **Save current workflow** directly to a GitHub repo
-- **Load workflow** from a GitHub repo
-- Tabbed right panel (Agent | GitHub)
-- Connected user shown in the top bar
-
-## Tech Stack
-
-- React 18 + TypeScript + Vite
-- Tailwind CSS
-- React Flow (`@xyflow/react`)
-- Zustand (with persist for GitHub token)
+- **Editable widgets** inside nodes:
+  - CLIP Text Encode → prompt textarea
+  - KSampler → steps, CFG, seed
+  - Empty Latent → width / height
+  - Save Image → filename
+- **Keyboard shortcuts**
+  - `Delete` / `Backspace` → remove selected nodes
+  - `Ctrl/Cmd + S` → quick local save + download
+  - `Ctrl/Cmd + A` → select all nodes
+- **Queue button** now simulates a run and adds a preview asset
+- **Commit assets to GitHub** (hover an asset → upload icon)
+- Node library organized by category (Input / Sampling / Output)
+- More node types: Empty Latent, VAE Decode
 
 ## Getting Started
 
@@ -42,16 +38,12 @@ npm install
 npm run dev
 ```
 
-## GitHub Setup
+## GitHub Connection
 
-1. Go to [github.com/settings/tokens](https://github.com/settings/tokens)
-2. Generate a classic token with `repo` scope (or a fine-grained token with Contents read/write)
-3. In the app → open the **GitHub** tab on the right
-4. Paste the token and click **Connect GitHub**
-5. Select a repository and a path (default: `workflows/my-workflow.json`)
-6. Use **Save workflow to GitHub** / **Load workflow from GitHub**
-
-The token is stored only in your browser (`localStorage`).
+1. Create a token at [github.com/settings/tokens](https://github.com/settings/tokens) with `repo` scope
+2. Open the **GitHub** tab → paste token → Connect
+3. Select a repository
+4. Save / Load workflows, or commit assets from the gallery
 
 ## Project Structure
 
@@ -59,28 +51,25 @@ The token is stored only in your browser (`localStorage`).
 src/
 ├── components/
 │   ├── layout/
-│   ├── graph/
+│   ├── graph/           # Canvas + CustomNode (with widgets)
 │   ├── agent/
-│   ├── assets/
+│   ├── assets/          # Gallery + commit to GitHub
 │   ├── workflow/
-│   └── github/          ← new
+│   └── github/
 ├── stores/
-│   ├── workflowStore.ts
-│   ├── agentStore.ts
-│   └── githubStore.ts   ← new
+├── hooks/               # useKeyboardShortcuts
 ├── lib/
-│   └── github.ts        ← GitHub REST helpers
 └── types/
 ```
 
-## Next Ideas (Phase 4+)
+## Possible Next Steps
 
-- Real LLM agent connected to your FastAPI backend
-- Commit generated images as assets
-- Create new repo from template
-- OAuth App flow (requires backend)
-- More node types + widgets
-- Keyboard shortcuts
+- Connect a real FastAPI + ComfyUI backend
+- Real LLM agent that builds/modifies the graph
+- Binary image commit (base64) instead of placeholder text
+- OAuth App flow
+- More advanced nodes (ControlNet, IP-Adapter, etc.)
+- Undo / Redo history
 
 ---
 

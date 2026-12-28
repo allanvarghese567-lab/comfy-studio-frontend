@@ -1,30 +1,55 @@
 import { useWorkflowStore } from '../../stores/workflowStore'
-import { WorkflowNodeData } from '../../types/workflow'
+import { WorkflowNodeData, NodeType } from '../../types/workflow'
 import { Node } from '@xyflow/react'
 
-const nodeTemplates: { type: WorkflowNodeData['type']; label: string }[] = [
-  { type: 'loadImage', label: 'Load Image' },
-  { type: 'textEncode', label: 'CLIP Text Encode' },
-  { type: 'ksampler', label: 'KSampler' },
-  { type: 'preview', label: 'Preview Image' },
-  { type: 'saveImage', label: 'Save Image' },
+const categories: {
+  name: string
+  items: { type: NodeType; label: string; defaults?: WorkflowNodeData['values'] }[]
+}[] = [
+  {
+    name: 'Input',
+    items: [
+      { type: 'loadImage', label: 'Load Image' },
+      { type: 'textEncode', label: 'CLIP Text Encode', defaults: { prompt: '' } },
+      { type: 'emptyLatent', label: 'Empty Latent', defaults: { width: 512, height: 512 } },
+    ],
+  },
+  {
+    name: 'Sampling',
+    items: [
+      {
+        type: 'ksampler',
+        label: 'KSampler',
+        defaults: { steps: 20, cfg: 7, seed: -1 },
+      },
+    ],
+  },
+  {
+    name: 'Output',
+    items: [
+      { type: 'vaeDecode', label: 'VAE Decode' },
+      { type: 'preview', label: 'Preview Image' },
+      { type: 'saveImage', label: 'Save Image', defaults: { filename: 'ComfyUI' } },
+    ],
+  },
 ]
 
 export default function Sidebar() {
   const addNode = useWorkflowStore((s) => s.addNode)
 
-  const handleAdd = (template: (typeof nodeTemplates)[0]) => {
-    const id = `${template.type}-${Date.now()}`
+  const handleAdd = (item: (typeof categories)[0]['items'][0]) => {
+    const id = `${item.type}-${Date.now()}`
     const newNode: Node<WorkflowNodeData> = {
       id,
       type: 'custom',
       position: {
-        x: 120 + Math.random() * 180,
-        y: 80 + Math.random() * 220,
+        x: 100 + Math.random() * 200,
+        y: 80 + Math.random() * 180,
       },
       data: {
-        label: template.label,
-        type: template.type,
+        label: item.label,
+        type: item.type,
+        values: item.defaults || {},
       },
     }
     addNode(newNode)
@@ -38,23 +63,32 @@ export default function Sidebar() {
         </h2>
       </div>
 
-      <div className="flex-1 space-y-1 overflow-y-auto p-2">
-        {nodeTemplates.map((t) => (
-          <button
-            key={t.type}
-            onClick={() => handleAdd(t)}
-            className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-xs text-white/80 transition hover:bg-surface-2"
-          >
-            <span className="h-2 w-2 rounded-full bg-accent" />
-            {t.label}
-          </button>
+      <div className="flex-1 space-y-4 overflow-y-auto p-2">
+        {categories.map((cat) => (
+          <div key={cat.name}>
+            <div className="mb-1 px-1 text-[10px] font-semibold uppercase tracking-wider text-muted/70">
+              {cat.name}
+            </div>
+            <div className="space-y-0.5">
+              {cat.items.map((item) => (
+                <button
+                  key={item.type}
+                  onClick={() => handleAdd(item)}
+                  className="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs text-white/80 transition hover:bg-surface-2"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
         ))}
       </div>
 
       <div className="border-t border-border p-3 text-[10px] leading-relaxed text-muted">
-        Click to add nodes.<br />
-        Connect handles to build a graph.<br />
-        Use Save to export JSON.
+        <p>Del → delete selected</p>
+        <p>Ctrl+S → save locally</p>
+        <p>Click + connect nodes</p>
       </div>
     </aside>
   )
